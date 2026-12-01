@@ -1,0 +1,304 @@
+{
+  "total_transactions": 10000,
+  "successes": 8824,
+  "failures": 1176,
+  "overall_sr": 88.24,
+  "sr_by_merchant": [
+    {
+      "merchant": "FlyAway Travels",
+      "transactions": 943,
+      "successes": 789,
+      "success_rate": 83.67
+    },
+    {
+      "merchant": "MealKart",
+      "transactions": 878,
+      "successes": 756,
+      "success_rate": 86.1
+    },
+    {
+      "merchant": "ShopNest",
+      "transactions": 1285,
+      "successes": 1118,
+      "success_rate": 87.0
+    },
+    {
+      "merchant": "StayEase Hotels",
+      "transactions": 719,
+      "successes": 629,
+      "success_rate": 87.48
+    },
+    {
+      "merchant": "QuickKart",
+      "transactions": 1627,
+      "successes": 1437,
+      "success_rate": 88.32
+    },
+    {
+      "merchant": "FoodDash",
+      "transactions": 1334,
+      "successes": 1183,
+      "success_rate": 88.68
+    },
+    {
+      "merchant": "CityWater Services",
+      "transactions": 601,
+      "successes": 540,
+      "success_rate": 89.85
+    },
+    {
+      "merchant": "StreamBox",
+      "transactions": 1105,
+      "successes": 998,
+      "success_rate": 90.32
+    },
+    {
+      "merchant": "PowerBill Pay",
+      "transactions": 920,
+      "successes": 836,
+      "success_rate": 90.87
+    },
+    {
+      "merchant": "FitLife Gym",
+      "transactions": 588,
+      "successes": 538,
+      "success_rate": 91.5
+    }
+  ],
+  "sr_by_category": [
+    {
+      "category": "Travel",
+      "transactions": 1662,
+      "successes": 1418,
+      "success_rate": 85.32
+    },
+    {
+      "category": "Food Delivery",
+      "transactions": 2212,
+      "successes": 1939,
+      "success_rate": 87.66
+    },
+    {
+      "category": "E-commerce",
+      "transactions": 2912,
+      "successes": 2555,
+      "success_rate": 87.74
+    },
+    {
+      "category": "Utilities",
+      "transactions": 1521,
+      "successes": 1376,
+      "success_rate": 90.47
+    },
+    {
+      "category": "Subscriptions",
+      "transactions": 1693,
+      "successes": 1536,
+      "success_rate": 90.73
+    }
+  ],
+  "sr_by_bank": [
+    {
+      "bank": "Coastal Bank",
+      "transactions": 1336,
+      "successes": 1033,
+      "success_rate": 77.32
+    },
+    {
+      "bank": "Sunrise Bank",
+      "transactions": 1546,
+      "successes": 1340,
+      "success_rate": 86.68
+    },
+    {
+      "bank": "Horizon Bank",
+      "transactions": 1129,
+      "successes": 1000,
+      "success_rate": 88.57
+    },
+    {
+      "bank": "Meridian Bank",
+      "transactions": 1614,
+      "successes": 1457,
+      "success_rate": 90.27
+    },
+    {
+      "bank": "National Trust Bank",
+      "transactions": 1914,
+      "successes": 1735,
+      "success_rate": 90.65
+    },
+    {
+      "bank": "Apex Bank",
+      "transactions": 1174,
+      "successes": 1077,
+      "success_rate": 91.74
+    },
+    {
+      "bank": "Union National Bank",
+      "transactions": 1287,
+      "successes": 1182,
+      "success_rate": 91.84
+    }
+  ],
+  "sr_by_payment_method": [
+    {
+      "payment_method": "NetBanking",
+      "transactions": 1225,
+      "successes": 974,
+      "success_rate": 79.51
+    },
+    {
+      "payment_method": "Debit Card",
+      "transactions": 1606,
+      "successes": 1396,
+      "success_rate": 86.92
+    },
+    {
+      "payment_method": "UPI",
+      "transactions": 4163,
+      "successes": 3716,
+      "success_rate": 89.26
+    },
+    {
+      "payment_method": "Wallet",
+      "transactions": 1028,
+      "successes": 936,
+      "success_rate": 91.05
+    },
+    {
+      "payment_method": "Credit Card",
+      "transactions": 1978,
+      "successes": 1802,
+      "success_rate": 91.1
+    }
+  ],
+  "sr_by_platform": [
+    {
+      "platform": "Third-party Integration",
+      "transactions": 1323,
+      "successes": 1104,
+      "success_rate": 83.45
+    },
+    {
+      "platform": "Web",
+      "transactions": 3252,
+      "successes": 2868,
+      "success_rate": 88.19
+    },
+    {
+      "platform": "Mobile App",
+      "transactions": 5425,
+      "successes": 4852,
+      "success_rate": 89.44
+    }
+  ],
+  "failure_reasons": [
+    {
+      "failure_reason": "Bank Decline",
+      "count": 355,
+      "share_of_failures": 30.19,
+      "share_of_all_txns": 3.55
+    },
+    {
+      "failure_reason": "Insufficient Funds",
+      "count": 277,
+      "share_of_failures": 23.55,
+      "share_of_all_txns": 2.77
+    },
+    {
+      "failure_reason": "Timeout",
+      "count": 173,
+      "share_of_failures": 14.71,
+      "share_of_all_txns": 1.73
+    },
+    {
+      "failure_reason": "Authentication Failure",
+      "count": 125,
+      "share_of_failures": 10.63,
+      "share_of_all_txns": 1.25
+    },
+    {
+      "failure_reason": "Network Error",
+      "count": 125,
+      "share_of_failures": 10.63,
+      "share_of_all_txns": 1.25
+    },
+    {
+      "failure_reason": "Limit Exceeded",
+      "count": 61,
+      "share_of_failures": 5.19,
+      "share_of_all_txns": 0.61
+    },
+    {
+      "failure_reason": "Invalid Details",
+      "count": 60,
+      "share_of_failures": 5.1,
+      "share_of_all_txns": 0.6
+    }
+  ],
+  "worst_combos": [
+    {
+      "bank": "Coastal Bank",
+      "payment_method": "NetBanking",
+      "count": 147,
+      "mean": 0.5782312925170068,
+      "success_rate": 57.82
+    },
+    {
+      "bank": "Coastal Bank",
+      "payment_method": "Debit Card",
+      "count": 191,
+      "mean": 0.7486910994764397,
+      "success_rate": 74.87
+    },
+    {
+      "bank": "Sunrise Bank",
+      "payment_method": "NetBanking",
+      "count": 198,
+      "mean": 0.7777777777777778,
+      "success_rate": 77.78
+    },
+    {
+      "bank": "Horizon Bank",
+      "payment_method": "NetBanking",
+      "count": 138,
+      "mean": 0.782608695652174,
+      "success_rate": 78.26
+    },
+    {
+      "bank": "Coastal Bank",
+      "payment_method": "UPI",
+      "count": 608,
+      "mean": 0.7976973684210527,
+      "success_rate": 79.77
+    }
+  ],
+  "best_combo_sr": 95.37,
+  "worst_combo_sr": 57.82,
+  "p50_latency_ms": 1001,
+  "p95_latency_ms": 2402,
+  "p95_latency_success_ms": 1520,
+  "p95_latency_failed_ms": 3708,
+  "anomaly_windows": [
+    {
+      "window_start": "2026-11-12 04:00:00",
+      "count": 52,
+      "success_rate": 76.92
+    },
+    {
+      "window_start": "2026-11-04 12:00:00",
+      "count": 65,
+      "success_rate": 78.46
+    },
+    {
+      "window_start": "2026-11-16 20:00:00",
+      "count": 49,
+      "success_rate": 79.59
+    }
+  ],
+  "anomaly_threshold": 80.0,
+  "coastal_outage_sr": 50.0,
+  "coastal_baseline_sr": 77.53,
+  "coastal_outage_txns": 10
+}
