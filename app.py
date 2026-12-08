@@ -8,6 +8,7 @@ import pandas as pd
 import streamlit as st
 
 from analysis import compute_metrics
+from pii import sanitize_frame
 
 st.set_page_config(page_title="Payment Success-Rate Analytics", layout="wide")
 st.title("Payment Transaction Success-Rate Analytics")
@@ -15,8 +16,13 @@ st.caption(
     "Synthetic dataset of 10,000 transactions (1-30 Nov 2026). "
     "All merchants, banks and platforms are fictional."
 )
+st.caption(
+    "Customer identifiers are masked (phone/email/card) and join keys are "
+    "SHA-256 hashed — the dashboard never sees raw personal data. "
+    "See DATA-HANDLING.md."
+)
 
-df = pd.read_csv("data/transactions.csv")
+df = sanitize_frame(pd.read_csv("data/transactions.csv"))
 m = compute_metrics(df)
 
 # KPI cards

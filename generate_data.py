@@ -1,13 +1,21 @@
 """Generate a synthetic payment-transaction dataset for success-rate analysis.
 
-Seeded for reproducibility (seed 42). All merchants, banks and platforms are
-fictional. No real payment data, credentials or APIs are involved.
+Seeded for reproducibility (seed 42 for the analysis data). All merchants,
+banks and platforms are fictional. No real payment data, credentials or APIs
+are involved.
+
+Synthetic identifier fields (customer id, phone, email, card last-4) are
+added on a separate seed-43 stream by pii.add_identifiers() — see pii.py and
+DATA-HANDLING.md. They exist so identifier handling is real work; they never
+change the analysis columns.
 """
 import random
 from datetime import datetime, timedelta
 
 import numpy as np
 import pandas as pd
+
+from pii import add_identifiers
 
 SEED = 42
 N = 10_000
@@ -121,7 +129,13 @@ def pick_reason(rng, profile):
     return rng.choice(list(reasons), p=np.array(weights) / sum(weights))
 
 
-def main():
+def build_base_frame():
+    """Build the 10,000-row analysis dataset (seed 42 only).
+
+    The identifier columns are added separately by add_identifiers() on
+    their own seed-43 stream, so this frame — and every metric computed
+    from it — is identical with or without identifiers attached.
+    """
     rows = []
     for i in range(N):
         ts = START + timedelta(minutes=int(rng.integers(0, 30 * 24 * 60)))
@@ -174,6 +188,14 @@ def main():
         })
 
     df = pd.DataFrame(rows).sort_values("timestamp").reset_index(drop=True)
+    return df
+
+
+def main():
+    df = build_base_frame()
+    # Synthetic identifiers on a separate seed-43 stream (see pii.py):
+    # the 11 analysis columns below are untouched by this step.
+    df = add_identifiers(df)
     df.to_csv("data/transactions.csv", index=False)
     print(f"wrote data/transactions.csv: {len(df)} rows")
     print(f"overall SR: {(df.status == 'success').mean() * 100:.2f}%")

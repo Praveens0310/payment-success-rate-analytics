@@ -3,10 +3,17 @@
 All headline numbers are computed from data/transactions.csv. Run as a script
 to regenerate findings.json, or import compute_metrics() (the Streamlit
 dashboard does this so the app always shows the same numbers as the report).
+
+Privacy boundary: analysis only ever reads the SANITISED view
+(pii.sanitize_frame) — raw identifier columns are dropped and replaced by
+masked display values plus a hashed join key before any metric is computed.
+See DATA-HANDLING.md.
 """
 import json
 
 import pandas as pd
+
+from pii import sanitize_frame
 
 SR_ALERT_THRESHOLD = 80.0  # 4-hour-block SR below this is flagged as an anomaly
 
@@ -91,7 +98,7 @@ def compute_metrics(df):
 
 
 def main():
-    df = pd.read_csv("data/transactions.csv")
+    df = sanitize_frame(pd.read_csv("data/transactions.csv"))
     m = compute_metrics(df)
     with open("findings.json", "w") as f:
         json.dump(m, f, indent=2, default=str)
